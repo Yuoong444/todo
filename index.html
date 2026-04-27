@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>할일 관리 앱</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <main class="container">
+      <section class="header">
+        <div>
+          <p class="eyebrow">TODO MANAGER</p>
+          <h1>할일 관리</h1>
+          <p class="desc">오늘 해야 할 업무를 등록하고 진행 상태를 관리하세요.</p>
+        </div>
+
+        <div class="header-right">
+          <button id="installBtn" class="install-btn hidden">📲 앱 설치</button>
+          <button id="themeBtn" class="theme-btn">🌙 다크모드</button>
+
+          <div class="progress-card">
+            <div class="progress-top">
+              <span>전체 진행률</span>
+              <strong id="progressText">0%</strong>
+            </div>
+            <div class="progress-bar">
+              <div id="progressBar"></div>
+            </div>
+            <p id="progressCount">완료 0건 / 전체 0건</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <input id="todoInput" placeholder="할일을 입력하세요" />
+        <input id="dateInput" type="date" />
+        <select id="priorityInput">
+          <option value="높음">높음</option>
+          <option value="보통" selected>보통</option>
+          <option value="낮음">낮음</option>
+        </select>
+        <button id="addBtn" class="add-btn">+ 추가</button>
+      </section>
+
+      <section class="toolbar">
+        <div class="filters">
+          <button data-filter="전체" class="active">전체</button>
+          <button data-filter="진행중">진행중</button>
+          <button data-filter="완료">완료</button>
+        </div>
+        <input id="searchInput" class="search" placeholder="할일 검색" />
+      </section>
+
+      <section id="todoList" class="todo-list"></section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
